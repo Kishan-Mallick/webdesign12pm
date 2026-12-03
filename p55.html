@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+    <script>
+        var arr;
+        fetch('https://dummyjson.com/products')
+        .then(res => res.json())
+        .then((arr) => {
+            console.log(arr.products[0].images)
+            var image = document.createElement('img');
+
+            image.src = arr.products[0].images;
+
+            console.log(image);
+
+            document.body.append(image);
+        });
+
+        
+    </script>
+</body>
+</html>

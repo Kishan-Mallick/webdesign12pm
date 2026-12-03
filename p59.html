@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1{
+            text-align: center;
+        }
+
+        #box{
+            border: 1px solid black;
+        }
+
+        .container{
+            width: 100px;
+            height: 100px;
+            background-color: green;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="heading1"> Learning JQuery </h1>
+
+    <button id="btn">click me</button>
+
+    <div id="box">
+
+    </div>
+
+    <div class="container" id="con">
+
+    </div>
+
+    <button id="slide">slide me</button>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js">
+
+    </script>
+
+    <script>
+        // var heading = document.getElementById('heading1');
+        // heading.innerHTML = "Learning Jquery From Offical Doc";
+
+        var heading = $('#heading1');
+
+        heading.html('Learning Jquery from offical DOC');
+
+        $('#btn').click(()=>{
+            console.log('clicked');
+        })
+
+        var para1 = $('<p>I am a para 1</p>');
+        $('#box').append(para1);
+
+        var para2 = $('<p>I am a para 2</p>');
+        $('#box').prepend(para2);
+
+        var para3 = $('<p>I am a para 3</p>');
+        $('#box').before(para3);
+
+        var para4 = $('<p>I am a para 4</p>');
+        $('#box').after(para4);
+
+        var ach = $('<a>',{
+            id: 'google',
+            text: 'Go to google',
+            'class': 'tags',
+            href: 'https://google.com',
+            target: '_blank'
+        })
+
+        $('#box').append(ach);
+
+        $('#slide').click(()=>{
+            $('#con').slideToggle();
+        })
+
+
+    </script>
+</body>
+</html>

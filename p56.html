@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .nav{
+            background-color: black;
+            color: white;
+            height: 70px;
+        
+
+        }
+
+        ul{
+            display: flex;
+            justify-content: space-evenly;
+            height: 70px;
+            align-items: center;
+        }
+
+        li{
+            list-style: none;
+        }
+
+        #mainSec{
+            margin: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            row-gap: 60px;
+            column-gap: 40px;
+        }
+
+        #cardCon{
+            height: 300px;
+            width: 270px;
+            background-color: rgb(232, 228, 228);
+            
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition-property: all;
+            transition-duration: 0.5s;
+            transition-timing-function: ease-in;
+        }
+
+        #imgCon{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 220px;
+            position: relative;
+            
+        }
+
+        #imgCon img{
+            width: 250px;
+            height: 200px;
+            border-radius: 8px;
+        }
+
+        #off{
+            position: absolute;
+            background-color: rgb(95, 102, 194);
+            left: 15px;
+            bottom: 15px;
+            width: 60px;
+            border-radius: 2px;
+            color: white;
+        }
+
+        #cardFooter{
+            
+            width: 250px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        #name{
+            font-size: 15px;
+        }
+
+        #serve{
+            font-size: 12px;
+            color: rgb(78, 76, 76);
+        }
+        #price{
+            color: rgb(78, 76, 76);
+        }
+
+        #timing{
+            font-size: 12px;
+        }
+        #priceSec{
+            
+            width: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: flex-end;
+        }
+
+        #rating{
+            background-color: rgb(28, 46, 2);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 2px;
+
+        }
+
+        #cardCon:hover{
+            box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;
+            transform: perspective(500px) scale(1.1);
+        }
+
+        #notes{
+            background-color: black;
+            color: white;
+            text-align: center;
+            font-size: 30px;
+            position: relative;
+            left: -500px;
+            animation-name: myAnimation;
+            animation-duration: 15s;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+        }
+
+        @keyframes myAnimation{
+            from{
+                left: -500px;
+            }
+            to{
+                left: 1250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <ul>
+            <li>Home</li>
+            <li>About</li>
+            <li>Contact</li>
+            <li>Visit Us</li>
+        </ul>
+    </div>
+
+    <section id="mainSec">
+        
+
+        <!-- <div id="cardCon">
+             <div id="imgCon">
+                <img src="./image/kfc.webp" alt="kfc">
+             </div>
+             <div id="cardFooter">
+                <div id="restro">
+                    <h3 id="name">KFC</h3>
+                    <h4 id="serve">Burger, Fast food, Rolls</h4>
+                </div>
+                <div id="priceSec">
+                    <div id="rating">4.4</div>
+                    <div id="price">200 for one</div>
+                </div>
+             </div>
+        </div> -->
+    </section>
+
+    <dic id="notes">Resturants Will close after 11:00 PM</dic>
+
+    <script>
+        var arr;
+        fetch('https://dummyjson.com/products')
+        .then(res => res.json())
+        .then((arr) => {
+            console.log(arr.products[0].price)
+
+            for(var i = 0;i<arr.products.length;i++)
+        {
+
+            var mainSec = document.getElementById('mainSec');
+
+            var cardCon = document.createElement('div');
+            cardCon.id = 'cardCon'
+
+            var imgCon = document.createElement('div');
+            imgCon.id = 'imgCon'
+
+            var productImg = document.createElement('img');
+            productImg.src = arr.products[i].images;
+
+            imgCon.append(productImg);
+            cardCon.append(imgCon);
+
+            var cardFooter = document.createElement('div');
+            cardFooter.id = 'cardFooter'
+
+            var restro = document.createElement('div');
+            restro.id = 'restro'
+
+            var heading3 = document.createElement('h3');
+            heading3.id = 'name'
+
+            heading3.innerHTML = arr.products[i].title;
+
+            var heading4 = document.createElement('h4');
+            heading4.id = 'serve'
+            heading4.innerHTML = arr.products[i].description;
+
+            restro.append(heading3);
+            restro.append(heading4);
+
+            cardFooter.append(restro);
+
+            var priceSec = document.createElement('div');
+            priceSec.id = 'priceSec'
+
+            var rating = document.createElement('div');
+            rating.id = 'rating'
+
+            var price = document.createElement('div');
+            price.id = 'price'
+
+            price.innerHTML = arr.products[i].price * 100;
+
+            rating.innerHTML = arr.products[i].rating;
+
+            priceSec.append(rating);
+            priceSec.append(price);
+
+
+            cardFooter.append(priceSec);
+
+            cardCon.append(cardFooter);
+
+            mainSec.append(cardCon);
+        }
+
+
+
+        });
+    </script>
+</body>
+</html>
